@@ -35,14 +35,14 @@ PROFICIENCY_LABELS = {
 }
 COLORS = {
     "0": "#E5E7EB",
-    "1": "#DBEAFE",
-    "2": "#93C5FD",
-    "3": "#60A5FA",
-    "4": "#2563EB",
-    "5": "#1E3A8A",
-    "1_2 years": "#FDE68A",
-    "3-5 years": "#93C5FD",
-    "5-10 years": "#2563EB",
+    "1": "#FEFBE9",
+    "2": "#C2E3D2",
+    "3": "#8DCBE4",
+    "4": "#9B8AC4",
+    "5": "#46353A",
+    "1_2 years": "#C2E3D2",
+    "3-5 years": "#8DCBE4",
+    "5-10 years": "#9B8AC4",
 }
 
 
@@ -189,8 +189,9 @@ def plot_proficiency_across_phases(
                     left=left,
                     height=1.0,
                     color=COLORS[level],
-                    edgecolor="white",
+                    edgecolor="#6B7280" if level == "0" else "white",
                     linewidth=1,
+                    hatch="///" if level == "0" else None,
                 )
                 axis.text(
                     left + count / 2,
@@ -199,7 +200,7 @@ def plot_proficiency_across_phases(
                     ha="center",
                     va="center",
                     fontsize=16,
-                    color="white" if level in {"4", "5"} else "#111827",
+                    color="white" if level == "5" else "#111827",
                     fontweight="bold",
                 )
                 left += count
@@ -236,7 +237,14 @@ def plot_proficiency_across_phases(
         )
 
     handles = [
-        plt.Rectangle((0, 0), 1, 1, color=COLORS[level])
+        plt.Rectangle(
+            (0, 0),
+            1,
+            1,
+            facecolor=COLORS[level],
+            edgecolor="#6B7280" if level == "0" else "white",
+            hatch="///" if level == "0" else None,
+        )
         for level in PROFICIENCY_ORDER
     ]
     labels = [PROFICIENCY_LABELS[level] for level in PROFICIENCY_ORDER]
